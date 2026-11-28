@@ -131,7 +131,7 @@
       <section class="new-deck-view" id="new-deck-view">
         <h2 class="new-deck-view__title">New Deck</h2>
         <form class="new-deck-view__form" id="new-deck-form">
-          <fieldset class="new-deck-view__color-picker">
+          <fieldset class="new-deck-view__color-picker" id="">
             <legend class="new-deck-view__legend">Pick the deck color</legend>
             <label class="new-deck-view__color-label" for="green">
               <input
@@ -197,7 +197,37 @@
           </fieldset>
           <label class="new-deck-view__deck-input" for="new-deck"
             >Write the JSON array of cards so that it matches this schema
-            <textarea></textarea>
+            <textarea
+              placeholder='{
+  "name": "Deck Name",
+  "cards": [
+    { 
+      "question": "<body>",
+      "answer": "An HTML tag that contains all the visible content of the web page"
+    },
+    { 
+      "question": "<h1>",
+      "answer": "An HTML tag for the first-level heading"
+    },
+    { 
+      "question": "<body>",
+      "answer": "An HTML tag that contains all the visible content of the web page"
+    },
+    { 
+      "question": "<h1>",
+      "answer": "An HTML tag for the first-level heading"
+    },
+    { 
+      "question": "<body>",
+      "answer": "An HTML tag that contains all the visible content of the web page"
+    },
+    { 
+      "question": "<h1>",
+      "answer": "An HTML tag for the first-level heading"
+    },
+  ]
+} '
+            ></textarea>
           </label>
           <button
             type="submit"
