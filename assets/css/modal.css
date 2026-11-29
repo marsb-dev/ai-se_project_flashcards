@@ -13,6 +13,67 @@ div.modal.modal_visible {
   visibility: visible;
 }
 
+/* Error modal */
+/* .modal */
+/* .modal_visible */
+/* .modal__content */
+/* .modal__title */
+/* .modal__error */
+/* .modal__close */
+
+.modal {
+  padding: 12px 10px;
+}
+
+.modal_visible {
+  display: flex;
+}
+
+.modal__content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 320px;
+  height: 195px;
+  padding: 12px 10px;
+  border-radius: 20px;
+  background-color: #ffaea5;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.1);
+}
+
+.modal__title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.modal__error {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.modal__close {
+  padding: 6px 9px;
+  border: none;
+  width: 99px;
+  height: 46px;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background-color: #1a1a1a80;
+}
+
+/* Delete deck modal */
+
 .modal__container {
   max-width: 320px;
   width: 100%;

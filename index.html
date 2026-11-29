@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <title>Deck Gallery</title>
+    <title>BrightDeck!</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Marshall Landing page for flashcard app" />
@@ -240,6 +240,18 @@
         </form>
       </section>
     </main>
+
+    <div class="modal modal_visible" id="error-modal">
+      <div class="modal__content">
+        <h2 class="modal__title">An error has occurred</h2>
+        <p class="modal__error">
+          Invalid card color use one of: #64D583, #91A8F9, #EE92D7, #AA8EF0,
+          #EE955E, #F5D770
+        </p>
+        <button class="modal__close" type="button">Dismiss</button>
+      </div>
+    </div>
+
     <footer class="footer">
       <p class="footer__text">&copy; 2026 Marshall Brown</p>
     </footer>

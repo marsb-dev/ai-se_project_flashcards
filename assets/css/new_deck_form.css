@@ -104,7 +104,7 @@ textarea {
   height: 230px;
 }
 
-.new-deck-submit-btn:disabled {
+.new-deck-submit-btn {
   border: none;
   background-color: #1a1a1a4d;
   color: #ffffff;
@@ -112,3 +112,4 @@ textarea {
   width: 172px;
   height: 44px;
 }
+
