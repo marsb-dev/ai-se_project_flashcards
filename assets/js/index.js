@@ -3,7 +3,7 @@ import { hexToString, removeColorClasses } from "./colorMap.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { requestConfirmation } from "./modal.js";
-import { disableSubmitBtn } from "./new-deck-view.js";
+import { updateSubmitBtn } from "./new-deck-view.js";
 
 const homeView = document.querySelector("#home");
 const notFoundView = document.querySelector("#not-found");
@@ -67,7 +67,7 @@ function router() {
 
   if (hash === "new-deck") {
     hideViews();
-    disableSubmitBtn();
+    updateSubmitBtn();
     newDeckView.hidden = false;
     mainContent.classList.remove("page__main-content_location_carousel");
     return;

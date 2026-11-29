@@ -4,6 +4,9 @@ const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 const form = document.querySelector("#new-deck-form");
 const submitBtn = document.querySelector(".new-deck-submit-btn");
 const textArea = document.querySelector("textarea");
+const errorModal = document.querySelector("#error-modal");
+const closeBtn = document.querySelector(".modal__close");
+const errorMessageEl = document.querySelector(".modal__error");
 
 /**
  * Converts a string to a URL-safe slug: lowercase with any run of
@@ -36,22 +39,79 @@ function normalizeColor(color) {
   return "#" + hex.toLowerCase();
 }
 
-function disableSubmitBtn() {
-  submitBtn.disabled = false;
+function parseJSON(jsonString) {
+  return JSON.parse(jsonString);
 }
+
+function validateName(name) {
+  return typeof name === "string" && name.length >= 2 && name.length <= 80;
+}
+
+function validateDeck(jsonData) {
+  if (
+    jsonData === null ||
+    typeof jsonData !== "object" ||
+    Array.isArray(jsonData)
+  ) {
+    return "JSON must be an object.";
+  }
+
+  if (!validateName(jsonData.name)) {
+    return "Name must be a string between 2 and 80 characters.";
+  }
+
+  if (!Array.isArray(jsonData.cards)) {
+    return "Cards must be an array.";
+  }
+
+  return null;
+}
+
+function updateSubmitBtn() {
+  submitBtn.disabled = textArea.value.trim().length === 0;
+}
+
+textArea.addEventListener("input", updateSubmitBtn);
+updateSubmitBtn();
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const formData = new FormData(e.target);
   const values = Object.fromEntries(formData);
-  const jsonData = JSON.parse(textArea.value);
-  const color = normalizeColor(values.color);
+  let jsonData;
+  try {
+    jsonData = parseJSON(textArea.value);
+  } catch {
+    showError("Invalid JSON. Check the syntax and try again.");
+    return;
+  }
+
+  const validationError = validateDeck(jsonData);
+  if (validationError) {
+    showError(validationError);
+    return;
+  }
+
+  const colorValue = normalizeColor(values.color);
+
+  if (jsonData.color !== undefined) {
+    if (typeof jsonData.color !== "string") {
+      showError("If provided, the JSON color must be a string matching the selected color.");
+      return;
+    }
+
+    if (jsonData.color.toLowerCase() !== colorValue) {
+      showError("The JSON color does not match the color selected in the picker.");
+      return;
+    }
+  }
+
   const id = `${slugify(jsonData.name)}-${Date.now()}`;
 
   decks.push({
     id,
-    color,
+    color: colorValue,
     name: jsonData.name,
     cards: jsonData.cards,
   });
@@ -59,4 +119,13 @@ form.addEventListener("submit", (e) => {
   window.location.hash = "deck/" + id;
 });
 
-export { disableSubmitBtn };
+function showError(message) {
+  errorMessageEl.textContent = message;
+  errorModal.classList.add("modal_visible");
+}
+
+closeBtn.addEventListener("click", () => {
+  errorModal.classList.remove("modal_visible");
+});
+
+export { updateSubmitBtn };
