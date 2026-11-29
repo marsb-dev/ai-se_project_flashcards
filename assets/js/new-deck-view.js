@@ -1,4 +1,9 @@
+import { decks } from "./decks.js";
+
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
+const form = document.querySelector("#new-deck-form");
+const submitBtn = document.querySelector(".new-deck-submit-btn");
+const textArea = document.querySelector("textarea");
 
 /**
  * Converts a string to a URL-safe slug: lowercase with any run of
@@ -30,3 +35,28 @@ function normalizeColor(color) {
   if (!HEX_DIGITS.test(hex)) return "#64d583";
   return "#" + hex.toLowerCase();
 }
+
+function disableSubmitBtn() {
+  submitBtn.disabled = false;
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.target);
+  const values = Object.fromEntries(formData);
+  const jsonData = JSON.parse(textArea.value);
+  const color = normalizeColor(values.color);
+  const id = `${slugify(jsonData.name)}-${Date.now()}`;
+
+  decks.push({
+    id,
+    color,
+    name: jsonData.name,
+    cards: jsonData.cards,
+  });
+
+  window.location.hash = "deck/" + id;
+});
+
+export { disableSubmitBtn };
