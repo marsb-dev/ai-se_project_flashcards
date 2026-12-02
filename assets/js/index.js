@@ -6,6 +6,7 @@ import { requestConfirmation } from "./modal.js";
 import { updateSubmitBtn } from "./new-deck-view.js";
 import { getDecks } from "./api.js";
 import { showError } from "./new-deck-view.js";
+import { fetchedDecks } from "./decks.js";
 
 const homeView = document.querySelector("#home");
 const notFoundView = document.querySelector("#not-found");
@@ -19,14 +20,14 @@ function createDeckEl(item) {
     .querySelector("#deck-template")
     .content.cloneNode(true);
   const deckCard = deckEl.querySelector(".card");
-  deckCard.dataset.deckId = item.id;
+  deckCard.dataset.deckId = item._id;
   const colorName = hexToString(item.color);
   removeColorClasses(deckCard);
   if (colorName) {
     deckCard.classList.add(`card_color_${colorName}`);
   }
   const deckLink = deckEl.querySelector(".card__link");
-  deckLink.href = `#${item.id}`;
+  deckLink.href = `#${item._id}`;
   deckEl.querySelector(".card__title").textContent = item.name;
   deckEl.querySelector(".card__count").textContent =
     `${item.cards.length} cards`;
@@ -54,6 +55,7 @@ function hideViews() {
 
 getDecks()
   .then((decks) => {
+    fetchedDecks.push(...decks);
     decks.forEach(renderDeckEl);
   })
   .catch(() => {
@@ -84,7 +86,7 @@ function router() {
     return;
   }
 
-  const deck = decks.find((item) => item.id === deckId);
+  const deck = decks.find((item) => item._id === deckId);
   if (deck && !action) {
     hideViews();
     document.querySelector("#deck-view").hidden = false;

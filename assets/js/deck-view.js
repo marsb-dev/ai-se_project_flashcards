@@ -44,7 +44,7 @@ function createFlashcardEl(card, deck) {
         cardEl.remove();
         practiceButton.disabled = deck.cards.length === 0;
         const homeDeckCard = [...homeDeckList.querySelectorAll(".card")].find(
-          (homeCard) => homeCard.dataset.deckId === deck.id,
+          (homeCard) => homeCard.dataset.deckId === deck._id,
         );
         if (homeDeckCard) {
           homeDeckCard.querySelector(".card__count").textContent =
@@ -69,7 +69,7 @@ function renderDeckView(deck) {
 
 practiceButton.addEventListener("click", () => {
   if (activeDeck && activeDeck.cards.length > 0) {
-    window.location.hash = `${activeDeck.id}/practice`;
+    window.location.hash = `${activeDeck._id}/practice`;
   }
 });
 
