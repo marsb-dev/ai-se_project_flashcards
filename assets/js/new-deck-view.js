@@ -97,12 +97,16 @@ form.addEventListener("submit", (e) => {
 
   if (jsonData.color !== undefined) {
     if (typeof jsonData.color !== "string") {
-      showError("If provided, the JSON color must be a string matching the selected color.");
+      showError(
+        "If provided, the JSON color must be a string matching the selected color.",
+      );
       return;
     }
 
     if (jsonData.color.toLowerCase() !== colorValue) {
-      showError("The JSON color does not match the color selected in the picker.");
+      showError(
+        "The JSON color does not match the color selected in the picker.",
+      );
       return;
     }
   }
@@ -128,4 +132,4 @@ closeBtn.addEventListener("click", () => {
   errorModal.classList.remove("modal_visible");
 });
 
-export { updateSubmitBtn };
+export { updateSubmitBtn, showError };

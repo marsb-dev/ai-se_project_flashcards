@@ -4,6 +4,8 @@ import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { requestConfirmation } from "./modal.js";
 import { updateSubmitBtn } from "./new-deck-view.js";
+import { getDecks } from "./api.js";
+import { showError } from "./new-deck-view.js";
 
 const homeView = document.querySelector("#home");
 const notFoundView = document.querySelector("#not-found");
@@ -50,7 +52,16 @@ function hideViews() {
   newDeckView.hidden = true;
 }
 
-decks.forEach(renderDeckEl);
+getDecks()
+  .then((decks) => {
+    decks.forEach(renderDeckEl);
+  })
+  .catch(() => {
+    showError("Can't fetch decks");
+  })
+  .finally(() => {
+    router();
+  });
 
 function router() {
   const hash = window.location.hash.slice(1);
