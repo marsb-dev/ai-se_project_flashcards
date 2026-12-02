@@ -1,4 +1,4 @@
-import { decks } from "./decks.js";
+import { fetchedDecks } from "./decks.js";
 
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 const form = document.querySelector("#new-deck-form");
@@ -113,8 +113,8 @@ form.addEventListener("submit", (e) => {
 
   const id = `${slugify(jsonData.name)}-${Date.now()}`;
 
-  decks.push({
-    id,
+  fetchedDecks.push({
+    _id: id,
     color: colorValue,
     name: jsonData.name,
     cards: jsonData.cards,

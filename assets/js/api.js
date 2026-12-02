@@ -15,6 +15,19 @@ function getDecks() {
   return fetch(`${baseUrl}/decks`, { headers }).then(processResponse);
 }
 
+/**
+ * Deletes a deck by its ID.
+ *
+ * @param {string} deckId - The ID of the deck to delete.
+ * @returns {Promise<unknown>} Resolves with the parsed response JSON; rejects if the request
+ *   fails, the response is not OK, or the response body cannot be parsed as JSON.
+ */
+function deleteDeck(deckId) {
+  return fetch(`${baseUrl}/${deckId}`, { headers, method: "DELETE" }).then(
+    processResponse,
+  );
+}
+
 function getQuotes() {
   return fetch(
     "https://se-quotes-api.en.tripleten-services.com/v1/quotes",
@@ -63,4 +76,11 @@ function addQuote({ author, quote }) {
   });
 }
 
-export { getDecks, getQuotes, getRandomQuote, deleteQuote, addQuote };
+export {
+  getDecks,
+  deleteDeck,
+  getQuotes,
+  getRandomQuote,
+  deleteQuote,
+  addQuote,
+};

@@ -1,12 +1,10 @@
-import { decks } from "./decks.js";
 import { hexToString, removeColorClasses } from "./colorMap.js";
 import { renderCarouselView } from "./carousel.js";
 import { renderDeckView } from "./deck-view.js";
 import { requestConfirmation } from "./modal.js";
-import { updateSubmitBtn } from "./new-deck-view.js";
-import { getDecks } from "./api.js";
-import { showError } from "./new-deck-view.js";
-import { fetchedDecks } from "./decks.js";
+import { updateSubmitBtn, showError } from "./new-deck-view.js";
+import { getDecks, deleteDeck } from "./api.js";
+import { fetchedDecks, getDeckByID, removeDeckByID } from "./decks.js";
 
 const homeView = document.querySelector("#home");
 const notFoundView = document.querySelector("#not-found");
@@ -34,7 +32,14 @@ function createDeckEl(item) {
   const deleteButton = deckEl.querySelector(".card__delete-btn");
   deleteButton.addEventListener("click", () => {
     requestConfirmation("Are you sure you want to delete this deck?", () => {
-      deleteButton.closest(".card").remove();
+      deleteDeck(item._id)
+        .then(() => {
+          removeDeckByID(item._id);
+          deleteButton.closest(".card").remove();
+        })
+        .catch(() => {
+          showError("Could not delete deck.");
+        });
     });
   });
   return deckEl;
@@ -86,7 +91,7 @@ function router() {
     return;
   }
 
-  const deck = decks.find((item) => item._id === deckId);
+  const deck = getDeckByID(deckId);
   if (deck && !action) {
     hideViews();
     document.querySelector("#deck-view").hidden = false;
