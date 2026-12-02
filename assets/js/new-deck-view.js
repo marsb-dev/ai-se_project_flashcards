@@ -1,4 +1,5 @@
 import { fetchedDecks } from "./decks.js";
+import { addDeck } from "./api.js";
 
 const HEX_DIGITS = /^[0-9a-fA-F]{6}$/;
 const form = document.querySelector("#new-deck-form");
@@ -111,16 +112,18 @@ form.addEventListener("submit", (e) => {
     }
   }
 
-  const id = `${slugify(jsonData.name)}-${Date.now()}`;
-
-  fetchedDecks.push({
-    _id: id,
-    color: colorValue,
+  addDeck({
     name: jsonData.name,
     cards: jsonData.cards,
-  });
-
-  window.location.hash = "deck/" + id;
+    color: colorValue,
+  })
+    .then((newDeck) => {
+      fetchedDecks.push(newDeck);
+      window.location.hash = "deck/" + newDeck._id;
+    })
+    .catch(() => {
+      showError("Could not add new deck.");
+    });
 });
 
 function showError(message) {

@@ -23,9 +23,17 @@ function getDecks() {
  *   fails, the response is not OK, or the response body cannot be parsed as JSON.
  */
 function deleteDeck(deckId) {
-  return fetch(`${baseUrl}/${deckId}`, { headers, method: "DELETE" }).then(
+  return fetch(`${baseUrl}/decks/${deckId}`, { headers, method: "DELETE" }).then(
     processResponse,
   );
+}
+
+function addDeck({ name, color, cards }) {
+  return fetch(`${baseUrl}/decks`, {
+    headers,
+    method: "POST",
+    body: JSON.stringify({ name, color, cards }),
+  }).then(processResponse);
 }
 
 function getQuotes() {
@@ -79,6 +87,7 @@ function addQuote({ author, quote }) {
 export {
   getDecks,
   deleteDeck,
+  addDeck,
   getQuotes,
   getRandomQuote,
   deleteQuote,
