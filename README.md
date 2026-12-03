@@ -13,6 +13,7 @@ topics.
 * Complete JavaScript Documentation
 * Starter set of decks
 * Ability to add custom decks
+* Ability to edit existing decks
 * Deck and card deletion confirmation modal
 * Error message when unable to add or delete a deck
 * Flippable carousel
