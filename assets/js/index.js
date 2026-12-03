@@ -7,8 +7,10 @@ import { getDecks, deleteDeck } from "./api.js";
 import { fetchedDecks, getDeckByID, removeDeckByID } from "./decks.js";
 
 const homeView = document.querySelector("#home");
+const deckView = document.querySelector("#deck-view");
 const notFoundView = document.querySelector("#not-found");
 const carouselView = document.querySelector("#carousel");
+const aboutView = document.querySelector("#about");
 const newDeckView = document.querySelector("#new-deck-view");
 const mainContent = document.querySelector(".page__main-content");
 const homeDeckList = homeView.querySelector(".gallery__list");
@@ -52,9 +54,10 @@ function renderDeckEl(item) {
 
 function hideViews() {
   homeView.hidden = true;
-  document.querySelector("#deck-view").hidden = true;
+  deckView.hidden = true;
   notFoundView.hidden = true;
   carouselView.hidden = true;
+  aboutView.hidden = true;
   newDeckView.hidden = true;
 }
 
@@ -87,6 +90,13 @@ function router() {
     hideViews();
     updateSubmitBtn();
     newDeckView.hidden = false;
+    mainContent.classList.remove("page__main-content_location_carousel");
+    return;
+  }
+
+  if (hash === "about") {
+    hideViews();
+    aboutView.hidden = false;
     mainContent.classList.remove("page__main-content_location_carousel");
     return;
   }
