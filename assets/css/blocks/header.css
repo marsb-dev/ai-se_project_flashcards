@@ -2,13 +2,15 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 30px;
+  padding: 20px 40px 60px;
+  line-height: 1;
 }
 
 .header__title {
   font-weight: 900;
   font-size: 24px;
-  letter-spacing: -0.24px;
+  margin: 0;
+  letter-spacing: -1%;
   position: relative;
 }
 

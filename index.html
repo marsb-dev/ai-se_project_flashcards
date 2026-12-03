@@ -128,22 +128,26 @@
           class="carousel__btn carousel__btn_type_flip"
         ></button>
       </section>
-      <section class="about" id="about">
-        <h2>Deck JSON Example</h2>
-        <p>Use this format when adding your own custom decks.</p>
+      <section class="about" id="about" hidden>
+        <h2 class="about__header">About BrightDeck!</h2>
+        <p class="about__text">
+          In BrightDeck!, you can create your own decks of cards to memorize
+          study materials and practice them. It is a student project for the
+          TripleTen AI-Assisted Software Engineering course. <br />
+          When creating a deck of cards, you have to paste/type JSON following
+          this schema:
+        </p>
         <pre class="about__pre"><code class="about__code">
-          {
-          "name": "Arithmetic",
-          "cards": [
-            { 
-              "question": "What is 1 + 1?",
-              "answer": "1 + 1 = 2"
-            },
-            { 
-              "question": "What is 2 + 2?",
-              "answer": "2 + 2 = 4"
-            },...
-          }
+  {
+    "name": "Name",
+    "cards": [
+      { 
+        "question": "Question?",
+        "answer": "answer."
+      },
+      ...
+    ]
+  }
         </code></pre>
       </section>
       <section class="new-deck-view" id="new-deck-view">
@@ -216,6 +220,7 @@
           <label class="new-deck-view__deck-input" for="new-deck"
             >Write the JSON array of cards so that it matches this schema
             <textarea
+              id="new-deck"
               placeholder='{
   "name": "Deck Name",
   "cards": [

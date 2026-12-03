@@ -15,6 +15,17 @@ const newDeckView = document.querySelector("#new-deck-view");
 const mainContent = document.querySelector(".page__main-content");
 const homeDeckList = homeView.querySelector(".gallery__list");
 
+/**
+ * Clones the deck template, populates it with deck data, and attaches the
+ * deck deletion confirmation handler.
+ *
+ * @param {Object} item - The deck to render.
+ * @param {string} item._id - The deck's unique identifier.
+ * @param {string} item.name - The deck's display name.
+ * @param {string} [item.color] - The deck's hexadecimal display color.
+ * @param {Array<{question: string, answer: string}>} item.cards - The deck's cards.
+ * @returns {DocumentFragment} The populated deck card fragment.
+ */
 function createDeckEl(item) {
   const deckEl = document
     .querySelector("#deck-template")
@@ -47,11 +58,26 @@ function createDeckEl(item) {
   return deckEl;
 }
 
+/**
+ * Prepends a rendered deck card to the home deck list.
+ *
+ * @param {Object} item - The deck to render.
+ * @param {string} item._id - The deck's unique identifier.
+ * @param {string} item.name - The deck's display name.
+ * @param {string} [item.color] - The deck's hexadecimal display color.
+ * @param {Array<{question: string, answer: string}>} item.cards - The deck's cards.
+ * @returns {void}
+ */
 function renderDeckEl(item) {
   const deckEl = createDeckEl(item);
   homeDeckList.prepend(deckEl);
 }
 
+/**
+ * Hides every routed view before the router reveals the selected view.
+ *
+ * @returns {void}
+ */
 function hideViews() {
   homeView.hidden = true;
   deckView.hidden = true;
@@ -73,6 +99,11 @@ getDecks()
     router();
   });
 
+/**
+ * Reads the current URL hash and displays the matching application view.
+ *
+ * @returns {void}
+ */
 function router() {
   const hash = window.location.hash.slice(1);
   const [firstSegment, secondSegment, thirdSegment] = hash.split("/");

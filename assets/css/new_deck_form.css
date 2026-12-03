@@ -10,7 +10,7 @@
   width: 100%;
   gap: 32px;
   max-width: 670px;
-  margin: 60px auto 102px;
+  margin: 0 auto 102px;
   box-sizing: border-box;
   text-align: left;
 }
@@ -122,4 +122,3 @@ textarea {
 .new-deck-submit-btn:enabled:hover {
   background-color: #3c3c3c;
 }
-

@@ -14,8 +14,8 @@ const errorMessageEl = document.querySelector(".modal__error");
  * Accepts values with or without a leading "#". Returns "#64d583" as a
  * fallback if the value is missing or not a valid 6-digit hex.
  *
- * @param {string|undefined} color
- * @returns {string}
+ * @param {string|undefined} color - The selected or user-provided deck color.
+ * @returns {string} A normalized six-digit hexadecimal color with a leading "#".
  */
 function normalizeColor(color) {
   if (!color) return "#64d583";
@@ -24,14 +24,35 @@ function normalizeColor(color) {
   return "#" + hex.toLowerCase();
 }
 
+/**
+ * Parses a string as JSON.
+ *
+ * @param {string} jsonString - The JSON text to parse.
+ * @returns {unknown} The value represented by the JSON string.
+ * @throws {SyntaxError} If the string does not contain valid JSON.
+ */
 function parseJSON(jsonString) {
   return JSON.parse(jsonString);
 }
 
+/**
+ * Checks that a deck name is a string between 2 and 80 characters long.
+ *
+ * @param {unknown} name - The candidate deck name.
+ * @returns {boolean} True if the name satisfies the length requirements.
+ */
 function validateName(name) {
   return typeof name === "string" && name.length >= 2 && name.length <= 80;
 }
 
+/**
+ * Checks the required top-level fields of parsed deck JSON.
+ *
+ * @param {unknown} jsonData - The parsed JSON value; valid input has a `name`
+ *   string between 2 and 80 characters and a `cards` array.
+ * @returns {string|null} A validation error message, or null if the value is
+ *   an object with a valid name and a cards array.
+ */
 function validateDeck(jsonData) {
   if (
     jsonData === null ||
@@ -52,6 +73,12 @@ function validateDeck(jsonData) {
   return null;
 }
 
+/**
+ * Updates the submit button's disabled state based on whether the JSON field
+ * contains non-whitespace text.
+ *
+ * @returns {void}
+ */
 function updateSubmitBtn() {
   submitBtn.disabled = textArea.value.trim().length === 0;
 }
@@ -110,6 +137,12 @@ form.addEventListener("submit", (e) => {
     });
 });
 
+/**
+ * Displays an error message in the error modal.
+ *
+ * @param {string} message - The error text to display.
+ * @returns {void}
+ */
 function showError(message) {
   errorMessageEl.textContent = message;
   errorModal.classList.add("modal_visible");

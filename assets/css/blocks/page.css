@@ -4,21 +4,21 @@
   background-color: #ececec;
   font-family: "Inter", Arial, Helvetica, sans-serif;
   line-height: 1;
-  padding: 20px 40px 20px 40px;
   max-width: 1440px;
   margin: 0 auto;
 }
 
 .page_type_index {
+  display: flex;
   flex-direction: column;
 }
 
 .page_type_index .page__main-content {
-  margin-top: 30px;
-  flex-grow: 3;
-  margin-bottom: 138px;
+  flex: 1;
+  margin: 0 40px;
 }
 
 .page_type_index .page__main-content_location_carousel {
-  margin: 106px 0 188px;
+  margin-block: clamp(2rem, 10vh, 6.625rem) clamp(2rem, 16vh, 11.75rem);
+  margin-inline: 0;
 }
