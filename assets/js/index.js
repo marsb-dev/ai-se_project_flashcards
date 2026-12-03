@@ -117,9 +117,18 @@ function router() {
     return;
   }
 
+  if (hash === "home") {
+    hideViews();
+    homeView.hidden = false;
+    mainContent.classList.remove("page__main-content_location_carousel");
+    return;
+  }
+
   if (hash === "new-deck") {
     hideViews();
     updateSubmitBtn();
+    mainContent.insertBefore(newDeckView, aboutView);
+    aboutView.hidden = false;
     newDeckView.hidden = false;
     mainContent.classList.remove("page__main-content_location_carousel");
     return;

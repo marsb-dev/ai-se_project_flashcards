@@ -3,12 +3,18 @@
 
 
 
-## Project Description: Collection of flashcards related to programming topics. The user is able to flip through cards with questions and answers.
+## Project Description: BrightDeck! allows users to study and memorize terms related to various
+topics.
 
 ## Deployment and System Requirements: The user only needs a working computer with a browser and an internet connection.
 
 ## Features:
-* Decks
+* API compatibility
+* Complete JavaScript Documentation
+* Starter set of decks
+* Ability to add custom decks
+* Deck and card deletion confirmation modal
+* Error message when unable to add or delete a deck
 * Flippable carousel
 * Open deck view
 * Deck and card deletion confirmation pop-up

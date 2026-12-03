@@ -42,6 +42,52 @@ function deleteDeck(deckId) {
 }
 
 /**
+ * Creates a card through the cards API.
+ *
+ * @param {string} deckId - The ID of the deck that will contain the card.
+ * @param {{question: string, answer: string}} cardData - The card content.
+ * @returns {Promise<{_id: string, question: string, answer: string}>}
+ *   The created card returned by the API.
+ */
+function addCard(deckId, { question, answer }) {
+  return fetch(`${baseUrl}/cards/${deckId}`, {
+    headers,
+    method: "POST",
+    body: JSON.stringify({ question, answer }),
+  }).then(processResponse);
+}
+
+/**
+ * Updates a card through the cards API.
+ *
+ * @param {string} cardId - The ID of the card to update.
+ * @param {{question: string, answer: string}} cardData - The updated content.
+ * @returns {Promise<{_id: string, question: string, answer: string}>}
+ *   The updated card returned by the API.
+ */
+function updateCard(cardId, { question, answer }) {
+  return fetch(`${baseUrl}/cards/${cardId}`, {
+    headers,
+    method: "PUT",
+    body: JSON.stringify({ question, answer }),
+  }).then(processResponse);
+}
+
+/**
+ * Deletes a card from the cards API.
+ *
+ * @param {string} cardId - The ID of the card to delete.
+ * @returns {Promise<unknown>} Resolves with the parsed response body; rejects if the
+ *   request fails or its body cannot be parsed as JSON.
+ */
+function deleteCard(cardId) {
+  return fetch(`${baseUrl}/cards/${cardId}`, {
+    headers,
+    method: "DELETE",
+  }).then(processResponse);
+}
+
+/**
  * Creates a deck through the decks API.
  *
  * @param {Object} deckData - The deck data to create.
@@ -136,6 +182,9 @@ function addQuote({ author, quote }) {
 export {
   getDecks,
   deleteDeck,
+  addCard,
+  updateCard,
+  deleteCard,
   addDeck,
   getQuotes,
   getRandomQuote,

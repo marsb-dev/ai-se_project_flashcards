@@ -65,12 +65,48 @@
           <template id="card-template">
             <li class="card card_color_green">
               <p class="card__text"></p>
+              <form class="card__edit-form" hidden>
+                <textarea
+                  class="card__input card__input_question"
+                  name="question"
+                  aria-label="Question"
+                  placeholder="Type the question or term"
+                ></textarea>
+                <textarea
+                  class="card__input card__input_answer"
+                  name="answer"
+                  aria-label="Answer"
+                  placeholder="Type the answer"
+                  hidden
+                ></textarea>
+                <div class="card__row card__row_edit">
+                  <button
+                    type="button"
+                    class="card__form-flip-btn"
+                    aria-label="Show answer"
+                  ></button>
+                  <button
+                    type="submit"
+                    class="card__save-btn"
+                    aria-label="Save card"
+                  >
+                    <img src="assets/images/check.svg" alt="" />
+                  </button>
+                </div>
+              </form>
               <div class="card__row">
                 <button
                   type="button"
                   class="card__flip-btn"
                   aria-label="Show answer"
                 ></button>
+                <button
+                  type="button"
+                  class="card__edit-btn"
+                  aria-label="Edit card"
+                >
+                  <img src="assets/images/edit.svg" alt="" />
+                </button>
                 <button
                   type="button"
                   class="card__delete-btn"
@@ -128,7 +164,7 @@
           class="carousel__btn carousel__btn_type_flip"
         ></button>
       </section>
-      <section class="about" id="about" hidden>
+      <section class="about" id="about">
         <h2 class="about__header">About BrightDeck!</h2>
         <p class="about__text">
           In BrightDeck!, you can create your own decks of cards to memorize
